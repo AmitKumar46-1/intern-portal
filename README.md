@@ -1,103 +1,195 @@
 # INTERN Portal
 
-A modern, responsive web application built with React and Tailwind CSS for managing internship programs and tracking user performance through donations and referrals.
+A full-stack web application built with React frontend and Node.js backend for managing internship programs and tracking user performance through donations and referrals.
 
 ## Features
 
 - **Modern UI/UX**: Dark theme with glassmorphism design elements
-- **User Authentication**: Secure login system with form validation
+- **Full-Stack Architecture**: React frontend with Express.js backend
+- **MongoDB Database**: Persistent data storage for users and statistics
 - **Interactive Dashboard**: Real-time stats, activity tracking, and quick actions
 - **Leaderboard System**: Competitive ranking based on donations raised
 - **Referral Program**: Built-in referral code generation and sharing
 - **Responsive Design**: Optimized for desktop, tablet, and mobile devices
+- **RESTful API**: Clean API endpoints for data management
 
 ## Tech Stack
 
-- **Frontend**: React 18, JavaScript (ES6+)
-- **Styling**: Tailwind CSS
-- **Routing**: React Router DOM
-- **Icons**: Lucide React
-- **Notifications**: React Toastify
+### Frontend
+- **React 18** - Modern JavaScript library for UI
+- **Tailwind CSS** - Utility-first CSS framework
+- **React Router DOM** - Client-side routing
+- **Lucide React** - Beautiful icons
+- **React Toastify** - Toast notifications
+
+### Backend
+- **Node.js** - JavaScript runtime environment
+- **Express.js** - Web application framework
+- **MongoDB** - NoSQL database
+- **Mongoose** - MongoDB object modeling
+- **CORS** - Cross-origin resource sharing
 
 ## Project Structure
 
 ```
-src/
-├── components/
-│   ├── Navbar.js          # Navigation component
-│   ├── HomePage.js        # Landing page
-│   ├── Login.js           # Authentication form
-│   ├── Dashboard.js       # User dashboard
-│   └── Leaderboard.js     # Rankings display
-├── App.js                 # Main application component
-└── index.js              # Application entry point
+project-root/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.js
+│   │   │   ├── HomePage.js
+│   │   │   ├── Login.js
+│   │   │   ├── Dashboard.js
+│   │   │   └── Leaderboard.js
+│   │   ├── App.js
+│   │   └── index.js
+│   └── package.json
+├── backend/
+│   ├── server.js
+│   └── package.json
+└── README.md
 ```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/login` | User login with dummy authentication |
+| GET | `/api/dashboard` | Get user dashboard data |
+| GET | `/api/leaderboard` | Get leaderboard rankings |
+| GET | `/api/test` | Health check endpoint |
+| GET | `/api/check-users` | View all users in database |
 
 ## Getting Started
 
 ### Prerequisites
 
 - Node.js (v14 or higher)
+- MongoDB (local installation or MongoDB Atlas)
 - npm or yarn package manager
 
-### Installation
+### Backend Setup
 
-1. Clone the repository:
+1. Navigate to backend directory:
 ```bash
-git clone https://github.com/yourusername/intern-portal.git
-cd intern-portal
+cd backend
 ```
 
-2. Install dependencies:
+2. Install backend dependencies:
+```bash
+npm install express mongoose cors dotenv
+```
+
+3. Make sure MongoDB is running on your system:
+```bash
+# For local MongoDB installation
+mongod
+```
+
+4. Start the backend server:
+```bash
+node server.js
+```
+
+The backend will run on `http://localhost:5000`
+
+### Frontend Setup
+
+1. Navigate to frontend directory:
+```bash
+cd frontend
+```
+
+2. Install frontend dependencies:
 ```bash
 npm install
 ```
 
-3. Start the development server:
+3. Start the React development server:
 ```bash
 npm start
 ```
 
-4. Open your browser and navigate to `http://localhost:3000`
+The frontend will run on `http://localhost:3000`
+
+### Testing the API
+
+You can test the backend endpoints using:
+
+- **Health Check**: `GET http://localhost:5000/api/test`
+- **View Users**: `GET http://localhost:5000/api/check-users`
+- **Login**: `POST http://localhost:5000/api/login` with JSON body `{"email": "test@example.com"}`
+
+## Database Schema
+
+### User Model
+```javascript
+{
+  name: String,
+  email: String (unique),
+  referralCode: String (unique),
+  donationsRaised: Number,
+  createdAt: Date (default: now)
+}
+```
+
+## Key Features
+
+### Dummy Authentication
+- Simple email-based login without password verification
+- Automatically creates new users for first-time logins
+- Generates unique referral codes for each user
+
+### Dashboard Features
+- User statistics and performance metrics
+- Recent activity timeline
+- Referral code management with copy functionality
+- Quick action buttons for common tasks
+
+### Leaderboard System
+- Real-time ranking based on donation amounts
+- Automatic rank calculation
+- User position highlighting
+
+### Data Management
+- Persistent storage in MongoDB
+- Automatic user creation on login
+- Dummy data fallbacks for empty database
+
+## Development Notes
+
+This project uses dummy data and simplified authentication for demonstration purposes:
+
+- No password validation or JWT tokens
+- Users are created automatically on first login
+- Leaderboard shows dummy data when database is empty
+- All donation amounts are simulated
 
 ## Available Scripts
 
-- `npm start` - Runs the app in development mode
+### Frontend
+- `npm start` - Runs React app in development mode
 - `npm build` - Builds the app for production
 - `npm test` - Launches the test runner
-- `npm eject` - Removes the single build dependency
 
-## Key Components
+### Backend
+- `node server.js` - Starts the Express server
+- Access logs show MongoDB connection status
 
-### Navbar
-- Responsive navigation with glassmorphism effects
-- Smooth hover animations and transitions
-- Mobile-friendly design
+## Database Connection
 
-### Dashboard
-- Performance metrics and statistics
-- Recent activity timeline
-- Referral code management
-- Quick action buttons
+The application connects to a local MongoDB instance:
+- **Database**: `ngo-portal`
+- **URL**: `mongodb://localhost:27017/ngo-portal`
 
-### Leaderboard
-- Real-time ranking system
-- User position highlighting
-- Donation amount tracking
+Make sure MongoDB is running before starting the backend server.
 
-### Login
-- Form validation and error handling
-- Loading states and user feedback
-- Secure authentication flow
+## Browser Support
 
-## Design System
-
-The application uses a consistent design language featuring:
-
-- **Colors**: Dark theme with gray-900 primary, white text, and colored accents
-- **Typography**: Bold headings, medium body text, clean hierarchy
-- **Effects**: Backdrop blur, subtle shadows, smooth transitions
-- **Layout**: Grid-based responsive design with proper spacing
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
 
 ## Contributing
 
@@ -107,19 +199,19 @@ The application uses a consistent design language featuring:
 4. Push to the branch (`git push origin feature/new-feature`)
 5. Open a Pull Request
 
-## Performance Features
+## Troubleshooting
 
-- Optimized component rendering
-- Lazy loading for better performance
-- Responsive images and assets
-- Minimal bundle size
+### Common Issues
 
-## Browser Support
+1. **MongoDB Connection Error**: Make sure MongoDB is running locally
+2. **CORS Issues**: Backend includes CORS middleware for frontend communication
+3. **Port Conflicts**: Backend uses port 5000, frontend uses port 3000
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+### Debugging
+
+- Check console logs in both frontend and backend
+- Use `/api/test` endpoint to verify backend connectivity
+- Use `/api/check-users` to see database contents
 
 ## License
 
@@ -131,13 +223,6 @@ For questions or support, please contact:
 - Email: your.email@example.com
 - GitHub: [@yourusername](https://github.com/yourusername)
 
-## Acknowledgments
-
-- Built with Create React App
-- Styled with Tailwind CSS
-- Icons provided by Lucide React
-- Toast notifications by React Toastify
-
 ---
 
-Made with ❤️ for internship management
+Built with React, Node.js, Express, and MongoDB
